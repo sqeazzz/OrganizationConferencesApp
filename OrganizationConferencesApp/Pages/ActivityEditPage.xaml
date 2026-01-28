@@ -1,0 +1,56 @@
+﻿<Page x:Class="OrganizationConferencesApp.Pages.ActivityEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:OrganizationConferencesApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ActivityEditPage">
+
+    <Grid Margin="20" MaxWidth="500">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Данные активности" FontSize="20" FontWeight="Bold"/>
+
+        <TextBlock Grid.Row="1" Text="Название"/>
+        <TextBox Name="txtName" Grid.Row="2" Padding="5" Height="30"/>
+
+        <TextBlock Grid.Row="3" Text="Мероприятие"/>
+        <ComboBox Name="cmbEvent" Grid.Row="4" DisplayMemberPath="Name" SelectedValuePath="EventId"  Height="30"/>
+
+        <TextBlock Grid.Row="5" Text="День проведения"/>
+        <TextBox Name="txtDayNumber" Grid.Row="6" Padding="5" Height="30"/>
+
+        <TextBlock Grid.Row="7" Text="Время начала"/>
+        <TextBox Name="txtStartTime" Grid.Row="8" Padding="5" Height="30" Text="10:00:00"/>
+
+        <TextBlock Grid.Row="9" Text="Длительность"/>
+        <TextBox Name="txtDurationMinutes" Grid.Row="10" Padding="5" Height="30"/>
+
+        <Grid Grid.Row="11" HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Style="{StaticResource AccentButton}" Content="Сохранить" Click="Button_Click" />
+            <Button Grid.Column="1" Style="{StaticResource AccentButton}" Content="Удалить" Click="Button_Click_1" />
+            <Button Grid.Column="2" Style="{StaticResource AccentButton}" Content="Назад" Click="Button_Click_2"/>
+        </Grid>
+    </Grid>
+</Page>

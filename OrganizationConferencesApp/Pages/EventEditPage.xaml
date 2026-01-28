@@ -1,0 +1,53 @@
+﻿<Page x:Class="OrganizationConferencesApp.Pages.EventEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:OrganizationConferencesApp.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="EventEditPage">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="#ccc" BorderThickness="1" Padding="10" Background="{StaticResource SecondaryBackground}">
+            <StackPanel>
+                <TextBlock Text="Логотип" FontWeight="Bold" />
+                <Image Name="imgLogo" Width="100" Height="100" Stretch="Uniform" />
+                <Button Style="{StaticResource AccentButton}" Content="Выбрать изображение" Click="BtnSelectImage_Click" />
+                <TextBlock Text="Дата начала" FontWeight="Bold" />
+                <DatePicker Name="dpStartDate" Margin="0,0,0,10"/>
+                <TextBlock Text="Дата окончания" FontWeight="Bold"/>
+                <DatePicker Name="dpEndDate" Margin="0,0,0,10"/>
+                <TextBlock Text="Город" FontWeight="Bold" />
+                <ComboBox Name="cmbCity" DisplayMemberPath="Name" SelectedValuePath="CityId" Height="30" />
+                <TextBlock Text="Направление" FontWeight="Bold" />
+                <ComboBox Name="cmbDirection" Height="30" >
+                    <ComboBoxItem Content="Кибербезопасность"/>
+                    <ComboBoxItem Content="Защита данных"/>
+                    <ComboBoxItem Content="Информационная гигиена"/>
+                    <ComboBoxItem Content="Цифровая грамотность"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" BorderBrush="#ccc" BorderThickness="1" Padding="10" Margin="10,0,0,0">
+            <StackPanel>
+                <TextBlock Text="Название мероприятия *" FontWeight="Bold" />
+                <TextBox Name="txtName" Padding="5" Height="30" />
+                <TextBlock Text="Описание" FontWeight="Bold" />
+                <TextBox Name="txtDescription" Padding="5" Height="150" AcceptsReturn="True" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource AccentButton}" Content="Сохранить" Click="BtnSave_Click" />
+                    <Button Style="{StaticResource AccentButton}" Content="Добавить активность" Click="BtnAddActivity_Click"/>
+                    <Button Style="{StaticResource AccentButton}" Content="Удалить" Click="BtnDelete_Click" />
+                    <Button Style="{StaticResource AccentButton}" Content="Назад" Click="BtnBack_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
